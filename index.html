@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <title>3D Plot with Dynamic Sorting, Filtering & Colors</title>
+        <script src="src/plotly-latest.min.js"></script>
+<style>
+  body { font-family: Arial, sans-serif; margin: 20px; background: #f4f4f4; }
+    #plot { width: 100%; height: 600px; margin-top: 20px; }
+      .controls {
+              margin-top: 20px;
+                  display: flex;
+                      flex-wrap: wrap;
+                          gap: 40px;
+                            }
+        .color-picker-group, .filter-group {
+                margin-bottom: 10px;
+                  }
+          label { margin-right: 5px; user-select:none; }
+            #legend {
+                    margin-top: 20px;
+                        padding: 10px;
+                            background: #fff;
+                                border: 1px solid #ccc;
+                                    display: flex;
+                                        flex-wrap: wrap;
+                                            gap: 10px;
+                                                align-items: center;
+                                                  }
+              .legend-item {
+                      display: flex;
+                          align-items: center;
+                              gap: 6px;
+                                  font-size: 14px;
+                                    }
+                .legend-color {
+                        width: 16px;
+                            height: 16px;
+                                border: 1px solid #333;
+                                  }
+                  #sort-controls {
+                          display: flex;
+                              flex-direction: column;
+                                }
+                    #sort-select {
+                            margin-top: 5px;
+                                padding: 4px 8px;
+                                    font-size: 14px;
+                                      }
+                      h4 {
+                              margin-bottom: 5px;
+                                  font-weight: 600;
+                                    }
+</style>
+    </head>
+    <body>
+        <h2>3D Plot from CSV with Dynamic Sorting, Filtering & Colors</h2>
+        <input type="file" id="upload" accept=".csv" />
+        <div class="controls">
+              <div id="color-controls"></div>
+                <div id="filter-controls"></div>
+                  <div id="sort-controls">
+                          <label for="sort-select">Sort by:</label>
+                              <select id="sort-select">
+                                        <!-- Options will be dynamically created -->
+                                            </select>
+                                              </div>
+        </div>
+
+        <div id="plot"></div>
+        <div id="legend"><strong>Legend:</strong></div>
+
+        <script src="src/test-result-web-plotter.js"></script>
+    </body>
+</html>
+
