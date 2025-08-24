@@ -2,6 +2,9 @@
 
 This is a web-based application that visualizes student test results data in an interactive 3D scatter plot. It reads data from a CSV file containing test results, including test number, grade, date, and subject. The plot allows users to rotate and explore the data in 3D, adjust colors by subject, filter visible subjects, and sort the data by different columns.
 
+![media/example.gif](media/example.gif)
+
+
 ---
 
 ## Features

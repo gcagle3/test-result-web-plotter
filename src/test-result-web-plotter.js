@@ -254,7 +254,7 @@ function drawPlot() {
     scene: {
       xaxis: { title: xCol.charAt(0).toUpperCase() + xCol.slice(1) },
       yaxis: { title: yCol.charAt(0).toUpperCase() + yCol.slice(1) },
-      zaxis: { title: "Index" },
+      zaxis: { title: "Index (by Date)" },
     },
   };
 
