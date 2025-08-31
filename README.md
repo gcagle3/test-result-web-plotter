@@ -1,8 +1,8 @@
 # 3D Test Results Plotter with Filtering and Sorting
 
-This is a web-based application that visualizes student test results data in an interactive 3D scatter plot. It reads data from a CSV file containing test results, including test number, grade, date, and subject. The plot allows users to rotate and explore the data in 3D, adjust colors by subject, filter visible subjects, and sort the data by different columns.
+This is a web-based application that visualizes student test results data as an interactive 3D surface plot. It reads data from a CSV file, automatically detects column types, and uses the first two numeric columns and the first string column to create the plot. The plot allows users to rotate and explore the data in 3D, adjust colors by subject, filter visible subjects, and sort the data by different columns.
 
-![media/example.gif](media/example.gif)
+![media/example.png](media/example.png)
 
 
 ---
@@ -10,7 +10,7 @@ This is a web-based application that visualizes student test results data in an 
 ## Features
 
 - **CSV Input:** Upload a CSV file containing columns: `Test`, `Grade`, `Date`, and `Subject`.
-- **3D Scatter Plot:** Displays test number (X-axis), grade (Y-axis), and data point index (Z-axis) in a 3D interactive plot.
+- **Surface Scatter Plot:** Displays test data on an interactive surface plot.
 - **Interactive Rotation:** Click and drag to rotate the plot.
 - **Custom Colors:** Assign and adjust colors for each subject category.
 - **Category Filtering:** Show or hide data points by subject using checkboxes.
@@ -57,13 +57,14 @@ This is a web-based application that visualizes student test results data in an 
 ## Example CSV Format
 
 ```csv
-Test,Grade,Date,Subject
-1,82,20250701,Subject1
-2,90,20250715,Subject2
-3,100,20250720,Comprehensive
-4,100,20250801,Subject3
-5,100,20250805,Comprehensive
-6,71,20250814,Subject4
-7,90,20250820,Subject5
-8,100,20250824,Comprehensive
-
+subject,test,grade
+Subject1,1,88
+Subject1,2,100
+Subject2,1,75
+Subject2,2,82
+Comprehensive,1,65
+Comprehensive,2,70
+Subject1,3,33
+Subject2,3,85
+Comprehensive,3,72
+```

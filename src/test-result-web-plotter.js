@@ -202,6 +202,8 @@ function updateLegend() {
 function drawPlot() {
   if (!rawData) return;
 
+  console.log("Drawing surface plot...");
+
   // Determine key columns
   const subjectCol = headers.includes("subject")
     ? "subject"
@@ -215,46 +217,52 @@ function drawPlot() {
     ? "grade"
     : numericHeaders.find((h) => h !== xCol) || headers[1];
 
-  // Filter
+  // Filter and sort
   const filteredData = rawData.filter((d) =>
     selectedSubjects.has(d[subjectCol]),
   );
-
-  // Sort
   const sortedData = sortData(filteredData, sortSelect.value);
 
-  // Prepare plot arrays
-  const x = sortedData.map((d) => parseFloat(d[xCol]));
-  const y = sortedData.map((d) => parseFloat(d[yCol]));
-  const z = sortedData.map((_, i) => i + 1);
-  const colors = sortedData.map((d) => colorMap[d[subjectCol]] || "#999");
+  // Get unique X and Y values
+  const xValues = [...new Set(sortedData.map((d) => d[xCol]))]
+    .map(Number)
+    .filter((v) => !isNaN(v))
+    .sort((a, b) => a - b);
 
-  // Compose hover text (all columns)
-  const hoverText = sortedData.map((d) => {
-    let text = "";
-    headers.forEach((h) => {
-      text += `${h.charAt(0).toUpperCase() + h.slice(1)}: ${d[h]}<br>`;
-    });
-    return text;
-  });
+  const yValues = [...new Set(sortedData.map((d) => d[subjectCol]))].sort();
+
+  // Build Z matrix [y][x] = grade
+  const zMatrix = yValues.map((subject) =>
+    xValues.map((xVal) => {
+      const match = sortedData.find(
+        (d) => d[subjectCol] === subject && parseFloat(d[xCol]) === xVal
+      );
+      const val = match ? parseFloat(match[yCol]) : null;
+      return isNaN(val) ? null : val;
+    })
+  );
+
+  // Debug logs
+  console.log("xValues:", xValues);
+  console.log("yValues:", yValues);
+  console.log("zMatrix:", zMatrix);
 
   const trace = {
-    x,
-    y,
-    z,
-    mode: "markers",
-    type: "scatter3d",
-    marker: { size: 5, color: colors },
-    text: hoverText,
-    hoverinfo: "text",
+    type: "surface",
+    x: xValues,
+    y: yValues,
+    z: zMatrix,
+    colorscale: "Viridis",
+    showscale: true,
+    hovertemplate: "X: %{x}<br>Y: %{y}<br>Z: %{z}<extra></extra>",
   };
 
   const layout = {
     margin: { l: 0, r: 0, b: 0, t: 0 },
     scene: {
       xaxis: { title: xCol.charAt(0).toUpperCase() + xCol.slice(1) },
-      yaxis: { title: yCol.charAt(0).toUpperCase() + yCol.slice(1) },
-      zaxis: { title: "Index (by Date)" },
+      yaxis: { title: subjectCol.charAt(0).toUpperCase() + subjectCol.slice(1) },
+      zaxis: { title: yCol.charAt(0).toUpperCase() + yCol.slice(1) },
     },
   };
 
